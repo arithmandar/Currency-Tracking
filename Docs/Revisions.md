@@ -2,7 +2,7 @@
 
 ## Revision History:
 
-### v8.06 (Nov. 06, 2026)
+### v8.07 (Nov. 06, 2026)
 
 - Added support for WoW 12.1.7
 
