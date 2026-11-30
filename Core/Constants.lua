@@ -289,6 +289,7 @@ else
 		265, -- Season 3
 		260, -- War Within
 		266, -- Timerunning
+		267, -- Talebound
 	--	251, -- Dragon Racing UI (Hidden)
 	--	252, -- Tuskarr - Fishing Nets (Hidden)
 	--	248, -- Torghast UI (Hidden)
