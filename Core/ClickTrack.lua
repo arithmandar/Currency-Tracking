@@ -4,6 +4,7 @@
 -- links, and on the item buttons of the on-screen tracking bar.
 -----------------------------------------------------------------------
 local _, private = ...
+---@cast private CurrencyTrackingPrivate
 
 local _G = getfenv(0)
 local pairs, ipairs, type, tonumber = _G.pairs, _G.ipairs, _G.type, _G.tonumber
@@ -19,6 +20,7 @@ local GetItemInfoInstant = C_Item.GetItemInfoInstant or _G.GetItemInfoInstant
 local RequestLoadItemDataByID = C_Item.RequestLoadItemDataByID
 
 local LibStub = _G.LibStub
+---@type CurrencyTrackingAddon
 local addon = LibStub("AceAddon-3.0"):GetAddon(private.addon_name)
 local L = LibStub("AceLocale-3.0"):GetLocale(private.addon_name)
 

@@ -1,4 +1,6 @@
--- $Id$
+-------------------------------------------------------------------------
+-- Currency Tracking Addon Localization for esMX
+-------------------------------------------------------------------------
 
 local _G = getfenv(0)
 local LibStub = _G.LibStub
@@ -27,6 +29,12 @@ L["Show money info"] = "Mostrar información de dinero"
 L["Enable to show total money together with currencies' info."] = "Actívalo para mostrar el dinero total junto con la información de monedas."
 L["Reset position"] = "Restablecer posición"
 L["Reset on-screen currency frame's position."] = "Restablecer la posición del marco de monedas en pantalla."
+L["Frame anchor"] = "Anclaje del marco"
+L["Choose the fixed corner of the tracking frame. The bar grows away from this corner."] = "Elige la esquina fija del marco de seguimiento. La barra crece desde esa esquina hacia fuera."
+L["Top left"] = "Arriba a la izquierda"
+L["Top right"] = "Arriba a la derecha"
+L["Bottom left"] = "Abajo a la izquierda"
+L["Bottom right"] = "Abajo a la derecha"
 L["Breakup numbers"] = "Separar números"
 L["Converts a number into a localized string, grouping digits as required."] = "Convierte un número en una cadena localizada y agrupa los dígitos según sea necesario."
 L["Hide zero"] = "Ocultar cero"

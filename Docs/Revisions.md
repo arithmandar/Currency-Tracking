@@ -2,7 +2,17 @@
 
 ## Revision History:
 
-### v8.07 (Nov. 06, 2026)
+### v8.08 (Dec. 07, 2026)
+
+- Added a configurable frame anchor for the on-screen tracker
+  - Choose top-left, top-right, bottom-left, or bottom-right
+  - The bar now grows away from the selected corner and stacks rows in the matching direction
+- Updated frame sizing to account for multiple rows and preserve the anchor while dragging or resetting the position
+- Centralized LuaLS annotations for the add-on, WoW UI objects, saved variables, and public modules
+- Fixed saved-variable initialization timing for the localized item and currency caches
+- Added localized frame-anchor option text for all supported locales
+
+### v8.07 (Nov. 30, 2026)
 
 - Added support for WoW 12.1.7
 

@@ -1,4 +1,6 @@
--- $Id$
+-------------------------------------------------------------------------
+-- Currency Tracking Addon Localization for ruRU
+-------------------------------------------------------------------------
 
 local _G = getfenv(0)
 local LibStub = _G.LibStub
@@ -27,6 +29,12 @@ L["Show money info"] = "Показать информацию о деньгах"
 L["Enable to show total money together with currencies' info."] = "При включении, показывает общую сумму золота, вместе с информацией валют."
 L["Reset position"] = "Сбросить позицию"
 L["Reset on-screen currency frame's position."] = "Сброс позиции рамки валюты на экране."
+L["Frame anchor"] = "Точка привязки рамки"
+L["Choose the fixed corner of the tracking frame. The bar grows away from this corner."] = "Выберите фиксированный угол рамки отслеживания. Панель будет расширяться от этого угла."
+L["Top left"] = "Сверху слева"
+L["Top right"] = "Сверху справа"
+L["Bottom left"] = "Снизу слева"
+L["Bottom right"] = "Снизу справа"
 L["Breakup numbers"] = "Разделитель цифр"
 L["Converts a number into a localized string, grouping digits as required."] = "Конвертирует числа в локализованную строку, группируя цифры по мере необходимости."
 L["Hide zero"] = "Скрыть ноль"

@@ -2,6 +2,7 @@
 -- Upvalued Lua API.
 -----------------------------------------------------------------------
 local FOLDER_NAME, private = ...
+---@cast private CurrencyTrackingPrivate
 
 local _G = getfenv(0)
 local pairs, ipairs, unpack, type = _G.pairs, _G.ipairs, _G.unpack, _G.type
@@ -42,21 +43,7 @@ local LDB_CurrencyTracking = LibStub:GetLibrary("LibDataBroker-1.1"):NewDataObje
 	label = L["CT_TITLE"],
 })
 
----@class CurrencyTrackingAddon : AceAddon
----@field constants table
----@field items table
----@field Name string
----@field LocName string
----@field Notes string
----@field Version string
----@field UpdateDate string
----@field Author string
----@field Templates table
----@field Query QueryModule
----@field OpenOptions fun(self: CurrencyTrackingAddon)
----@field Refresh fun(self: CurrencyTrackingAddon)
----@field InvalidateItemOptions fun(self: CurrencyTrackingAddon)
----@field InvalidateCurrencyOptions fun(self: CurrencyTrackingAddon)
+---@type CurrencyTrackingAddon
 local addon = LibStub("AceAddon-3.0"):NewAddon(private.addon_name, "AceEvent-3.0")
 addon.constants = private.constants
 addon.items = private.items
@@ -213,6 +200,18 @@ local function getTooltipText()
 	return tooltip
 end
 
+local FRAME_ANCHORS = {
+	TOPLEFT = true,
+	TOPRIGHT = true,
+	BOTTOMLEFT = true,
+	BOTTOMRIGHT = true,
+}
+
+local function getFrameAnchor()
+	local anchor = profile.frameAnchor
+	return FRAME_ANCHORS[anchor] and anchor or "TOPLEFT"
+end
+
 local function button_OnMouseDown(self, buttonName)
 	-- Click-to-track combo on a tracked item: stop tracking it
 	if (self.isItem and self.itemID and addon.IsClickTrackCombo and addon:IsClickTrackCombo(buttonName)) then
@@ -243,8 +242,8 @@ local function button_OnMouseUp(self, buttonName)
 	end
 	if(addon.frame:IsVisible()) then
 		addon.frame:StopMovingOrSizing()
-		local point, _, relativePoint, xOfs, yOfs = addon.frame:GetPoint()
-		profile.latestpoint = { point, relativePoint, xOfs, yOfs }
+		local _, _, relativePoint, xOfs, yOfs = addon.frame:GetPoint()
+		profile.latestpoint = { getFrameAnchor(), relativePoint, xOfs, yOfs }
 	end
 end
 
@@ -275,6 +274,59 @@ local function button_OnLeave(self)
 	GameTooltip:SetScale(CT_ORIG_GAMPTOOLTIP_SCALE)
 end
 
+local function getButtonAnchor()
+	local frameAnchor = getFrameAnchor()
+	local growsLeft = frameAnchor == "TOPRIGHT" or frameAnchor == "BOTTOMRIGHT"
+	local growsUp = frameAnchor == "BOTTOMLEFT" or frameAnchor == "BOTTOMRIGHT"
+	return frameAnchor, growsLeft, growsUp
+end
+
+local function positionTrackedButton(button, index)
+	local maxItems = profile.maxItems or 0
+	local anchor, growsLeft, growsUp = getButtonAnchor()
+	local itemsPerRow = maxItems > 0 and maxItems or index
+	local column = ((index - 1) % itemsPerRow) + 1
+	local firstInRow = column == 1
+	local gap = profile.show_iconOnly and 5 or 15
+	local horizontalGap = growsLeft and -gap or gap
+
+	button:ClearAllPoints()
+
+	if index == 1 then
+		button:SetPoint(anchor, 0, 0)
+		return
+	end
+
+	if firstInRow then
+		local previousRowButton = _G["CurrencyTrackingButton"..(index - maxItems)]
+		if growsUp then
+			if growsLeft then
+				button:SetPoint("BOTTOMRIGHT", previousRowButton, "TOPRIGHT", 0, 0)
+			else
+				button:SetPoint("BOTTOMLEFT", previousRowButton, "TOPLEFT", 0, 0)
+			end
+		else
+			if growsLeft then
+				button:SetPoint("TOPRIGHT", previousRowButton, "BOTTOMRIGHT", 0, 0)
+			else
+				button:SetPoint("TOPLEFT", previousRowButton, "BOTTOMLEFT", 0, 0)
+			end
+		end
+		return
+	end
+
+	local previousButton = _G["CurrencyTrackingButton"..index - 1]
+	if growsLeft then
+		local point = growsUp and "BOTTOMRIGHT" or "TOPRIGHT"
+		local relativePoint = growsUp and "BOTTOMLEFT" or "TOPLEFT"
+		button:SetPoint(point, previousButton, relativePoint, horizontalGap, 0)
+	else
+		local point = growsUp and "BOTTOMLEFT" or "TOPLEFT"
+		local relativePoint = growsUp and "BOTTOMRIGHT" or "TOPRIGHT"
+		button:SetPoint(point, previousButton, relativePoint, horizontalGap, 0)
+	end
+end
+
 local function handleTrackedButtons(button, currencyID, itemID)
 	--item_list = addon.db.item_list
 	if not button then 
@@ -283,17 +335,6 @@ local function handleTrackedButtons(button, currencyID, itemID)
 
 	local buttonName = button:GetName()
 	local bi = tonumber(strsub(buttonName, strlen("CurrencyTrackingButton")+1))
-	local maxItems = profile.maxItems or 0
-	local nRow, nRowItem
-	local rowHeight = 20
-	
-	if (maxItems == 0) then
-		nRow = 1
-	else
-		nRow = ( (bi - (bi % maxItems) ) / maxItems ) + 1
-		nRowItem = bi % maxItems
-		if nRowItem == 0 then nRowItem = maxItems end
-	end
 	
 	local itemName, itemLink, count, icon, _
 	local width = 15
@@ -359,19 +400,7 @@ local function handleTrackedButtons(button, currencyID, itemID)
 	end
 	
 	button:SetWidth(width)
-	if (bi == 1) then
-		button:SetPoint("TOPLEFT", 0, 0)
-	else
-		if (nRow == 1) then
-			button:SetPoint("TOPLEFT", _G["CurrencyTrackingButton"..bi-1], "TOPRIGHT", profile.show_iconOnly and 5 or 15, 0)
-		else
-			if (nRowItem == 1) then
-				button:SetPoint("TOPLEFT", _G["CurrencyTrackingButton"..bi-maxItems], "TOPLEFT", 0, -rowHeight)
-			else
-				button:SetPoint("TOPLEFT", _G["CurrencyTrackingButton"..bi-1], "TOPRIGHT", profile.show_iconOnly and 5 or 15, 0)
-			end
-		end
-	end
+	positionTrackedButton(button, bi)
 	button:SetScript("OnMouseDown", button_OnMouseDown)
 	button:SetScript("OnMouseUp", button_OnMouseUp)
 	if (currencyID and profile.show_tooltip) then
@@ -405,10 +434,36 @@ local function handleTrackedButtons(button, currencyID, itemID)
 
 end
 
+local function resizeTrackingFrame(frame, buttonCount)
+	local maxItems = profile.maxItems or 0
+	local columns = maxItems > 0 and maxItems or buttonCount
+	local rowWidth, widestRow, currentRow = 0, 0, 1
+	local rows = buttonCount > 0 and 1 or 0
+	local spacing = profile.show_iconOnly and 5 or 15
+
+	for index = 1, buttonCount do
+		local button = _G["CurrencyTrackingButton"..index]
+		local row = columns > 0 and floor((index - 1) / columns) + 1 or 1
+		if row ~= currentRow then
+			widestRow = rowWidth > widestRow and rowWidth or widestRow
+			rowWidth = 0
+			currentRow = row
+			rows = row
+		end
+		if rowWidth > 0 then
+			rowWidth = rowWidth + spacing
+		end
+		rowWidth = rowWidth + button:GetWidth()
+	end
+	widestRow = rowWidth > widestRow and rowWidth or widestRow
+
+	frame:SetWidth(widestRow)
+	frame:SetHeight(rows > 0 and rows * 20 or 20)
+end
+
 local function currencyButton_Update()
 	local nf = _G["CurrencyTrackingFrame"]
 	local button
-	local gwidth = 0
 	local bi = 1
 
 	-- tracked currencies
@@ -424,11 +479,9 @@ local function currencyButton_Update()
 					local fname = "CurrencyTrackingButton"..bi
 					button = _G[fname]
 					if not button then
-						--button = CreateFrame("Button", fname, nf, "CurrencyTrackingButtonTemplate")
 						button = addon.Templates.CreateTrackingButton(fname, nf)
 					end
 					handleTrackedButtons(button, currencyID)
-					gwidth = gwidth + button:GetWidth()
 					bi = bi + 1
 				end
 			end
@@ -445,7 +498,6 @@ local function currencyButton_Update()
 				button = _G[fname]
 				if not button then button = addon.Templates.CreateTrackingButton(fname, nf) end
 				handleTrackedButtons(button, nil, itemID)
-				gwidth = gwidth + button:GetWidth()
 				bi = bi + 1
 			end
 		end
@@ -456,11 +508,10 @@ local function currencyButton_Update()
 		button = _G[fname]
 		if not button then button = addon.Templates.CreateTrackingButton(fname, nf) end
 		handleTrackedButtons(button)
-		gwidth = gwidth + button:GetWidth()
 		bi = bi + 1
 	end
 
-	nf:SetWidth(gwidth)
+	resizeTrackingFrame(nf, bi - 1)
 
 	button = _G["CurrencyTrackingButton"..bi]
 	while button do
@@ -581,18 +632,18 @@ local function currencyUpdate()
 end
 
 local function createCurrencyFrame()
-	local f = CreateFrame("Frame")
-	
 	local nf = _G["CurrencyTrackingFrame"]
 	if not nf then nf = CreateFrame("Frame", "CurrencyTrackingFrame") end
 	nf:SetParent(UIParent)
 	nf:SetWidth(200)
 	nf:SetHeight(20)
 	nf.Texture = nf:CreateTexture(nil, "BACKGROUND")
-	local point, relativePoint, ofsx, ofsy = unpack(profile.latestpoint)
+	local _, relativePoint, ofsx, ofsy = unpack(profile.latestpoint)
+	local anchor = getFrameAnchor()
 	if not ofsx then ofsx = 150 end
 	if not ofsy then ofsy = -80 end
-	nf:SetPoint(point or "TOPLEFT", UIParent, relativePoint or "TOPLEFT", ofsx, ofsy)
+	nf:ClearAllPoints()
+	nf:SetPoint(anchor, UIParent, relativePoint or "TOPLEFT", ofsx, ofsy)
 	nf:SetClampedToScreen(true)
 	nf:SetMovable(true)
 	nf:EnableMouse(true)

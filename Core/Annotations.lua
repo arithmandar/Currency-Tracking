@@ -1,0 +1,185 @@
+-----------------------------------------------------------------------
+-- Central LuaLS annotations for Currency Tracking and the WoW API.
+--
+-- This file is documentation-only. It intentionally contains no
+-- executable assignments so it is safe to load before the add-on code.
+-----------------------------------------------------------------------
+
+---@alias ClickTrackModifier "ALT"|"CTRL"|"ALTCTRL"|"NONE"
+---@alias ClickTrackButton "LeftButton"|"RightButton"
+---@alias CurrencyTrackingFrameAnchor "TOPLEFT"|"TOPRIGHT"|"BOTTOMLEFT"|"BOTTOMRIGHT"
+
+---@class CurrencyTrackingProfile
+---@field show_currency boolean
+---@field show_money boolean
+---@field show_iconOnly boolean
+---@field show_tooltip boolean
+---@field hide_zero boolean
+---@field breakupnumbers boolean
+---@field icon_first boolean
+---@field always_lock boolean
+---@field hide_in_combat boolean
+---@field hide_in_petbattle boolean
+---@field hide_in_battleground boolean
+---@field latestpoint table
+---@field scale number
+---@field alpha number
+---@field bgalpha number
+---@field tooltip_alpha number
+---@field tooltip_scale number
+---@field currencies table<integer, boolean>
+---@field items table<integer, boolean>
+---@field customItems table<integer, boolean>
+---@field clickTrackModifier ClickTrackModifier
+---@field clickTrackButton ClickTrackButton
+---@field show_clickTrackHint boolean
+---@field frameAnchor CurrencyTrackingFrameAnchor
+---@field maxItems integer
+---@field currencyFormatConverted boolean
+---@field showLowerDenominations boolean
+
+---@class CurrencyTrackingDatabase
+---@field profile CurrencyTrackingProfile
+
+---@class CurrencyTrackingClient
+---@field projectID number
+---@field isRetail boolean
+---@field isClassicEra boolean
+---@field isTBCClassic boolean
+---@field isCataclysmClassic boolean
+---@field isMistsClassic boolean
+---@field isForever boolean
+---@field isProgressionClassic boolean
+---@field isAnyClassic boolean
+---@field isKnownProject boolean
+
+---@class CurrencyTrackingItemCache
+---@field name string
+---@field icon number
+---@field link string|nil
+---@field locale string
+
+---@class CurrencyTrackingCurrencyCache
+---@field name string
+---@field icon number
+---@field description string
+---@field totalMax number
+---@field locale string
+
+---@class CurrencyTrackingSavedVariables
+---@field item_cache_migration_version number
+---@field currency_cache_migration_version number
+---@field item_list table<integer, table>|nil
+---@field localized_item_cache table<integer, CurrencyTrackingItemCache>
+---@field localized_currency_cache table<integer, CurrencyTrackingCurrencyCache>
+
+---@class CurrencyTrackingItemRefresh
+---@field itemID integer
+---@field itemName string
+---@field itemLink string|nil
+---@field icon integer
+
+---@class CurrencyTrackingLinkButton : Button
+---@field tooltipText string|nil
+---@field orig_tooltipScale number|nil
+
+---@class CurrencyTrackingButton : Button
+---@field count FontString
+---@field icon Texture
+---@field highlight Texture
+---@field LinkButton CurrencyTrackingLinkButton
+---@field isCurrency boolean|nil
+---@field currencyID integer|nil
+---@field isMoney boolean|nil
+---@field isItem boolean|nil
+---@field itemID integer|nil
+---@field itemName string|nil
+---@field itemLink string|nil
+
+---@class CurrencyTrackingTemplates
+---@field CreateLinkButton fun(name: string, parent: Frame): CurrencyTrackingLinkButton
+---@field CreateTrackingButton fun(name: string, parent: Frame): CurrencyTrackingButton
+
+---@class CurrencyTrackingConstants
+---@field ldb_icon string
+---@field defaults table
+---@field ITEM_CACHE_MIGRATION_VERSION number
+---@field ITEM_CACHE_KEY string
+---@field CURRENCY_CACHE_MIGRATION_VERSION number
+---@field CURRENCY_CACHE_KEY string
+---@field itemCategories table<string, string>
+---@field currencyCategories integer[]
+---@field expansions string[]
+---@field events string[]
+
+---@class CurrencyTrackingPrivate
+---@field addon_name string
+---@field Client CurrencyTrackingClient
+---@field constants CurrencyTrackingConstants
+---@field items table<string, table<integer, integer[]>>
+---@field GetItemCount fun(itemID: integer): integer
+
+---@class QueryModule : AceAddon
+---@field OnInitialize fun(self: QueryModule)
+---@field OnEnable fun(self: QueryModule)
+---@field OnDisable fun(self: QueryModule)
+---@field RefreshCurrency fun(self: QueryModule, currencyID: integer): boolean
+---@field RefreshItem fun(self: QueryModule, item: CurrencyTrackingItemRefresh): boolean
+---@field GetCachedCurrency fun(self: QueryModule, currencyID: integer): CurrencyTrackingCurrencyCache|nil
+---@field GetCachedItem fun(self: QueryModule, itemID: integer): CurrencyTrackingItemCache|nil
+---@field ScanItems fun(self: QueryModule): boolean
+---@field ScanCurrencies fun(self: QueryModule): boolean
+
+---@class CurrencyTrackingAddon : AceAddon
+---@field db CurrencyTrackingDatabase
+---@field constants CurrencyTrackingConstants
+---@field items table<string, table<integer, integer[]>>
+---@field Name string
+---@field LocName string
+---@field Notes string
+---@field Version string
+---@field UpdateDate string
+---@field Author string
+---@field Templates CurrencyTrackingTemplates
+---@field Query QueryModule
+---@field frame Frame
+---@field OnInitialize fun(self: CurrencyTrackingAddon)
+---@field OnEnable fun(self: CurrencyTrackingAddon)
+---@field Refresh fun(self: CurrencyTrackingAddon)
+---@field OpenOptions fun(self: CurrencyTrackingAddon, openItems?: boolean)
+---@field SetupOptions fun(self: CurrencyTrackingAddon)
+---@field RegisterModuleOptions fun(self: CurrencyTrackingAddon, name: string, optionTbl: table, displayName: string)
+---@field InvalidateItemOptions fun(self: CurrencyTrackingAddon)
+---@field InvalidateCurrencyOptions fun(self: CurrencyTrackingAddon)
+---@field IsPredefinedItem fun(self: CurrencyTrackingAddon, itemID: integer): boolean
+---@field GetCustomItemIDs fun(self: CurrencyTrackingAddon): integer[]
+---@field ParseItemID fun(self: CurrencyTrackingAddon, value: string|integer): integer|nil
+---@field IsClickTrackEnabled fun(self: CurrencyTrackingAddon): boolean
+---@field IsClickTrackCombo fun(self: CurrencyTrackingAddon, button?: ClickTrackButton): boolean
+---@field GetClickTrackComboText fun(self: CurrencyTrackingAddon): string|nil
+---@field SetItemTracked fun(self: CurrencyTrackingAddon, itemID: integer, tracked: boolean, silent?: boolean)
+---@field ToggleItemTracking fun(self: CurrencyTrackingAddon, itemID: integer, silent?: boolean)
+---@field RemoveCustomItem fun(self: CurrencyTrackingAddon, itemID: integer)
+---@field PLAYER_REGEN_DISABLED fun(self: CurrencyTrackingAddon)
+---@field PLAYER_REGEN_ENABLED fun(self: CurrencyTrackingAddon)
+---@field BATTLEFIELDS_SHOW fun(self: CurrencyTrackingAddon)
+---@field BATTLEFIELDS_CLOSED fun(self: CurrencyTrackingAddon)
+---@field PET_BATTLE_OPENING_START fun(self: CurrencyTrackingAddon)
+---@field PET_BATTLE_CLOSE fun(self: CurrencyTrackingAddon)
+---@field BAG_UPDATE fun(self: CurrencyTrackingAddon)
+---@field TRADE_CURRENCY_CHANGED fun(self: CurrencyTrackingAddon)
+---@field ARTIFACT_UPDATE fun(self: CurrencyTrackingAddon)
+---@field ARTIFACT_XP_UPDATE fun(self: CurrencyTrackingAddon)
+---@field TRADE_PLAYER_ITEM_CHANGED fun(self: CurrencyTrackingAddon)
+---@field PLAYER_TRADE_CURRENCY fun(self: CurrencyTrackingAddon)
+---@field CHAT_MSG_CURRENCY fun(self: CurrencyTrackingAddon)
+---@field SHIPMENT_CRAFTER_REAGENT_UPDATE fun(self: CurrencyTrackingAddon)
+---@field CURRENCY_DISPLAY_UPDATE fun(self: CurrencyTrackingAddon)
+---@field PLAYER_MONEY fun(self: CurrencyTrackingAddon)
+---@field PLAYER_TRADE_MONEY fun(self: CurrencyTrackingAddon)
+---@field TRADE_MONEY_CHANGED fun(self: CurrencyTrackingAddon)
+---@field SEND_MAIL_MONEY_CHANGED fun(self: CurrencyTrackingAddon)
+---@field SEND_MAIL_COD_CHANGED fun(self: CurrencyTrackingAddon)
+---@field TRIAL_STATUS_UPDATE fun(self: CurrencyTrackingAddon)
+---@field CHAT_MSG_MONEY fun(self: CurrencyTrackingAddon)
+

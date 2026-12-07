@@ -3,6 +3,7 @@
 -----------------------------------------------------------------------
 -- Functions
 local _, private = ...
+---@cast private CurrencyTrackingPrivate
 local _G = getfenv(0)
 local string = _G.string
 local format = string.format
@@ -86,6 +87,7 @@ constants.defaults = {
 		clickTrackModifier = "ALT", -- "ALT" | "CTRL" | "ALTCTRL" | "NONE"
 		clickTrackButton = "RightButton", -- "RightButton" | "LeftButton"
 		show_clickTrackHint = true,
+		frameAnchor = "TOPLEFT",
 		maxItems = 0, -- 0 means un-limited
 		--optionsCopied = false,
 		currencyFormatConverted = false,
