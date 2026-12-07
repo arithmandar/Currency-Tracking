@@ -7,8 +7,6 @@ local _G = getfenv(0)
 local pairs = _G.pairs
 local ipairs = _G.ipairs
 local GetLocale = _G.GetLocale
----@type CurrencyTrackingSavedVariables
-local CurrencyTrackingDB = _G.CurrencyTrackingDB
 
 local C_Item = _G.C_Item
 local GetItemInfo = C_Item.GetItemInfo
@@ -35,6 +33,9 @@ local locale = GetLocale()
 
 
 function Query:OnInitialize()
+    ---@type CurrencyTrackingSavedVariables
+    local CurrencyTrackingDB = _G.CurrencyTrackingDB
+
     if CurrencyTrackingDB.item_cache_migration_version
         ~= ITEM_CACHE_MIGRATION_VERSION
     then

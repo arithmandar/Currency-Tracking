@@ -50,7 +50,6 @@ Libs\Libs.xml
 
 Locale\Locales.xml
 
-Core\Annotations.lua
 Core\Constants.lua
 Data\Data.xml
 Core\Core.lua
@@ -58,5 +57,4 @@ Core\Query.lua
 Core\Templates.lua
 Core\Config.lua
 Core\ClickTrack.lua
-#Core\TokenOptions.xml
 

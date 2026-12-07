@@ -195,8 +195,40 @@ local function getOptions()
 							name = L["Reset position"],
 							desc = L["Reset on-screen currency frame's position."],
 							func = function()
-								addon.frame:SetPoint("TOPLEFT", nil, "TOPLEFT", 150, -80)
-								profile.latestpoint = { "TOPLEFT", "TOPLEFT", 150, -80 }
+								local resetPositions = {
+									TOPLEFT = { "TOPLEFT", 150, -80 },
+									TOPRIGHT = { "TOPRIGHT", -150, -80 },
+									BOTTOMLEFT = { "BOTTOMLEFT", 150, 80 },
+									BOTTOMRIGHT = { "BOTTOMRIGHT", -150, 80 },
+								}
+								local anchor = profile.frameAnchor
+								if not resetPositions[anchor] then anchor = "TOPLEFT" end
+								local reset = resetPositions[anchor]
+								addon.frame:ClearAllPoints()
+								addon.frame:SetPoint(anchor, UIParent, reset[1], reset[2], reset[3])
+								profile.latestpoint = { anchor, reset[1], reset[2], reset[3] }
+							end,
+							disabled = function() return not addon.db.profile.show_currency end,
+						},
+						frameAnchor = {
+							order = 21,
+							type = "select",
+							name = L["Frame anchor"],
+							desc = L["Choose the fixed corner of the tracking frame. The bar grows away from this corner."],
+							values = {
+								TOPLEFT = L["Top left"],
+								TOPRIGHT = L["Top right"],
+								BOTTOMLEFT = L["Bottom left"],
+								BOTTOMRIGHT = L["Bottom right"],
+							},
+							sorting = { "TOPLEFT", "TOPRIGHT", "BOTTOMLEFT", "BOTTOMRIGHT" },
+							set = function(_, value)
+								local _, relativePoint, xOfs, yOfs = unpack(profile.latestpoint)
+								profile.frameAnchor = value
+								profile.latestpoint = { value, relativePoint, xOfs, yOfs }
+								addon.frame:ClearAllPoints()
+								addon.frame:SetPoint(value, UIParent, relativePoint, xOfs, yOfs)
+								addon:Refresh()
 							end,
 							disabled = function() return not addon.db.profile.show_currency end,
 						},

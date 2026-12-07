@@ -7,6 +7,7 @@
 
 ---@alias ClickTrackModifier "ALT"|"CTRL"|"ALTCTRL"|"NONE"
 ---@alias ClickTrackButton "LeftButton"|"RightButton"
+---@alias CurrencyTrackingFrameAnchor "TOPLEFT"|"TOPRIGHT"|"BOTTOMLEFT"|"BOTTOMRIGHT"
 
 ---@class CurrencyTrackingProfile
 ---@field show_currency boolean
@@ -32,6 +33,7 @@
 ---@field clickTrackModifier ClickTrackModifier
 ---@field clickTrackButton ClickTrackButton
 ---@field show_clickTrackHint boolean
+---@field frameAnchor CurrencyTrackingFrameAnchor
 ---@field maxItems integer
 ---@field currencyFormatConverted boolean
 ---@field showLowerDenominations boolean

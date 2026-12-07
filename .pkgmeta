@@ -43,3 +43,4 @@ ignore:
     - .data
     - .util
     - Docs/CurseForge-ProjectDescription.md
+    - Core/Annotations.lua

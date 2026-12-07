@@ -1,4 +1,6 @@
--- $Id$
+-------------------------------------------------------------------------
+-- Currency Tracking Addon Localization for zhTW
+-------------------------------------------------------------------------
 
 local _G = getfenv(0)
 local LibStub = _G.LibStub
@@ -27,6 +29,12 @@ L["Show money info"] = "顯示現金資訊"
 L["Enable to show total money together with currencies' info."] = "啟用以與通貨資訊一起顯示目前的總現金資訊。"
 L["Reset position"] = "重設位置"
 L["Reset on-screen currency frame's position."] = "重設遊戲畫面窗格的位置。"
+L["Frame anchor"] = "框架錨點"
+L["Choose the fixed corner of the tracking frame. The bar grows away from this corner."] = "選擇追蹤框架的固定角落。追蹤列將從該角落向外延伸。"
+L["Top left"] = "左上角"
+L["Top right"] = "右上角"
+L["Bottom left"] = "左下角"
+L["Bottom right"] = "右下角"
 L["Breakup numbers"] = "千分號"
 L["Converts a number into a localized string, grouping digits as required."] = "將數字加上本地化千分號"
 L["Hide zero"] = "隱藏數量為零的通貨/物品"

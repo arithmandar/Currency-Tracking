@@ -1,4 +1,6 @@
--- $Id$
+-------------------------------------------------------------------------
+-- Currency Tracking Addon Localization for koKR
+-------------------------------------------------------------------------
 
 local _G = getfenv(0)
 local LibStub = _G.LibStub
@@ -27,6 +29,12 @@ L["Show money info"] = "소지금 정보 표시"
 L["Enable to show total money together with currencies' info."] = "화폐 정보와 함께 전체 소지금을 표시하려면 활성화하세요."
 L["Reset position"] = "위치 초기화"
 L["Reset on-screen currency frame's position."] = "화면 표시 화폐 창의 위치를 초기화합니다."
+L["Frame anchor"] = "프레임 기준점"
+L["Choose the fixed corner of the tracking frame. The bar grows away from this corner."] = "추적 프레임의 고정 모서리를 선택하세요. 막대가 이 모서리에서 바깥쪽으로 확장됩니다."
+L["Top left"] = "왼쪽 위"
+L["Top right"] = "오른쪽 위"
+L["Bottom left"] = "왼쪽 아래"
+L["Bottom right"] = "오른쪽 아래"
 L["Breakup numbers"] = "천단위 구분자"
 L["Converts a number into a localized string, grouping digits as required."] = "화폐의 천단위 구분자를 표시"
 L["Hide zero"] = "수량 0 숨기기"

@@ -1,4 +1,6 @@
--- $Id$
+-------------------------------------------------------------------------
+-- Currency Tracking Addon Localization for deDE
+-------------------------------------------------------------------------
 
 local _G = getfenv(0)
 local LibStub = _G.LibStub
@@ -27,6 +29,12 @@ L["Show money info"] = "Geldinformationen anzeigen"
 L["Enable to show total money together with currencies' info."] = "Aktivieren, um das gesamte Geld zusammen mit den Währungsinformationen anzuzeigen."
 L["Reset position"] = "Position zurücksetzen"
 L["Reset on-screen currency frame's position."] = "Position des Währungsfensters auf dem Bildschirm zurücksetzen."
+L["Frame anchor"] = "Fensteranker"
+L["Choose the fixed corner of the tracking frame. The bar grows away from this corner."] = "Wähle die feste Ecke des Verfolgungsfensters. Die Leiste wächst von dieser Ecke nach außen."
+L["Top left"] = "Oben links"
+L["Top right"] = "Oben rechts"
+L["Bottom left"] = "Unten links"
+L["Bottom right"] = "Unten rechts"
 L["Breakup numbers"] = "Zahlen gruppieren"
 L["Converts a number into a localized string, grouping digits as required."] = "Wandelt eine Zahl in eine lokalisierte Zeichenfolge um und gruppiert Ziffern nach Bedarf."
 L["Hide zero"] = "Nullwerte ausblenden"

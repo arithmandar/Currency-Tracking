@@ -1,4 +1,6 @@
--- $Id$
+-------------------------------------------------------------------------
+-- Currency Tracking Addon Localization for itIT
+-------------------------------------------------------------------------
 
 local _G = getfenv(0)
 local LibStub = _G.LibStub
@@ -27,6 +29,12 @@ L["Show money info"] = "Mostra informazioni sul denaro"
 L["Enable to show total money together with currencies' info."] = "Abilita per mostrare il denaro totale insieme alle informazioni sulle valute."
 L["Reset position"] = "Reimposta posizione"
 L["Reset on-screen currency frame's position."] = "Reimposta la posizione del riquadro delle valute sullo schermo."
+L["Frame anchor"] = "Ancoraggio del riquadro"
+L["Choose the fixed corner of the tracking frame. The bar grows away from this corner."] = "Scegli l’angolo fisso del riquadro di monitoraggio. La barra si estende da questo angolo verso l’esterno."
+L["Top left"] = "In alto a sinistra"
+L["Top right"] = "In alto a destra"
+L["Bottom left"] = "In basso a sinistra"
+L["Bottom right"] = "In basso a destra"
 L["Breakup numbers"] = "Raggruppa numeri"
 L["Converts a number into a localized string, grouping digits as required."] = "Converte un numero in una stringa localizzata, raggruppando le cifre secondo necessità."
 L["Hide zero"] = "Nascondi zero"

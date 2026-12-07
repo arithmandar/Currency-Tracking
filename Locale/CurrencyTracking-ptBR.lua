@@ -1,4 +1,6 @@
--- $Id$
+-------------------------------------------------------------------------
+-- Currency Tracking Addon Localization for ptBR
+-------------------------------------------------------------------------
 
 local _G = getfenv(0)
 local LibStub = _G.LibStub
@@ -27,6 +29,12 @@ L["Show money info"] = "Mostrar informações de dinheiro"
 L["Enable to show total money together with currencies' info."] = "Ative para mostrar o dinheiro total junto com as informações de moedas."
 L["Reset position"] = "Redefinir posição"
 L["Reset on-screen currency frame's position."] = "Redefinir a posição do quadro de moedas na tela."
+L["Frame anchor"] = "Âncora do quadro"
+L["Choose the fixed corner of the tracking frame. The bar grows away from this corner."] = "Escolha o canto fixo do quadro de rastreamento. A barra cresce a partir desse canto."
+L["Top left"] = "Superior esquerdo"
+L["Top right"] = "Superior direito"
+L["Bottom left"] = "Inferior esquerdo"
+L["Bottom right"] = "Inferior direito"
 L["Breakup numbers"] = "Agrupar números"
 L["Converts a number into a localized string, grouping digits as required."] = "Converte um número em uma sequência localizada, agrupando dígitos conforme necessário."
 L["Hide zero"] = "Ocultar zero"
