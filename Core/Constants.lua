@@ -3,6 +3,7 @@
 -----------------------------------------------------------------------
 -- Functions
 local _, private = ...
+---@cast private CurrencyTrackingPrivate
 local _G = getfenv(0)
 local string = _G.string
 local format = string.format

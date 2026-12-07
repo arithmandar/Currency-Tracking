@@ -50,6 +50,7 @@ Libs\Libs.xml
 
 Locale\Locales.xml
 
+Core\Annotations.lua
 Core\Constants.lua
 Data\Data.xml
 Core\Core.lua

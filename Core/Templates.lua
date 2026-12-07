@@ -1,10 +1,10 @@
 -----------------------------------------------------------------------
 -- Currency Tracking UI factories.
 --
--- Lua replacement for the frame templates previously defined in
--- Templates.xml.
+-- Tracking-button creation and interaction handlers.
 -----------------------------------------------------------------------
 local _, private = ...
+---@cast private CurrencyTrackingPrivate
 local _G = getfenv(0)
 
 local CreateFrame = _G.CreateFrame
@@ -22,9 +22,10 @@ if Client.isRetail or Client.isForever then
 end
 
 local LibStub = _G.LibStub
----@class CurrencyTrackingAddon
+---@type CurrencyTrackingAddon
 local addon = LibStub("AceAddon-3.0"):GetAddon(private.addon_name)
 
+---@type CurrencyTrackingTemplates
 local Templates = {}
 addon.Templates = Templates
 

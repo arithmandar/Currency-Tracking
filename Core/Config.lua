@@ -2,6 +2,7 @@
 -- Upvalued Lua API.
 -----------------------------------------------------------------------
 local _, private = ...
+---@cast private CurrencyTrackingPrivate
 local _G = getfenv(0)
 local pairs, ipairs, type = _G.pairs, _G.ipairs, _G.type
 local table = _G.table

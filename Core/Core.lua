@@ -2,6 +2,7 @@
 -- Upvalued Lua API.
 -----------------------------------------------------------------------
 local FOLDER_NAME, private = ...
+---@cast private CurrencyTrackingPrivate
 
 local _G = getfenv(0)
 local pairs, ipairs, unpack, type = _G.pairs, _G.ipairs, _G.unpack, _G.type
@@ -42,21 +43,7 @@ local LDB_CurrencyTracking = LibStub:GetLibrary("LibDataBroker-1.1"):NewDataObje
 	label = L["CT_TITLE"],
 })
 
----@class CurrencyTrackingAddon : AceAddon
----@field constants table
----@field items table
----@field Name string
----@field LocName string
----@field Notes string
----@field Version string
----@field UpdateDate string
----@field Author string
----@field Templates table
----@field Query QueryModule
----@field OpenOptions fun(self: CurrencyTrackingAddon)
----@field Refresh fun(self: CurrencyTrackingAddon)
----@field InvalidateItemOptions fun(self: CurrencyTrackingAddon)
----@field InvalidateCurrencyOptions fun(self: CurrencyTrackingAddon)
+---@type CurrencyTrackingAddon
 local addon = LibStub("AceAddon-3.0"):NewAddon(private.addon_name, "AceEvent-3.0")
 addon.constants = private.constants
 addon.items = private.items
@@ -424,7 +411,6 @@ local function currencyButton_Update()
 					local fname = "CurrencyTrackingButton"..bi
 					button = _G[fname]
 					if not button then
-						--button = CreateFrame("Button", fname, nf, "CurrencyTrackingButtonTemplate")
 						button = addon.Templates.CreateTrackingButton(fname, nf)
 					end
 					handleTrackedButtons(button, currencyID)

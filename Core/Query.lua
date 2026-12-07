@@ -7,20 +7,21 @@ local _G = getfenv(0)
 local pairs = _G.pairs
 local ipairs = _G.ipairs
 local GetLocale = _G.GetLocale
+---@type CurrencyTrackingSavedVariables
+local CurrencyTrackingDB = _G.CurrencyTrackingDB
 
 local C_Item = _G.C_Item
 local GetItemInfo = C_Item.GetItemInfo
 
 local _, private = ...
+---@cast private CurrencyTrackingPrivate
 
 local LibStub = _G.LibStub
----@class CurrencyTrackingAddon
+---@type CurrencyTrackingAddon
 local addon = LibStub("AceAddon-3.0"):GetAddon(private.addon_name)
 local LibCurrencyInfo = LibStub:GetLibrary("LibCurrencyInfo")
 
----@class QueryModule : AceAddon
----@field RefreshCurrency fun(self: QueryModule, currencyID: number): boolean
----@field RefreshItem fun(self: QueryModule, item: table): boolean
+---@type QueryModule
 local Query = addon:NewModule("Query", "AceEvent-3.0")
 addon.Query = Query
 
